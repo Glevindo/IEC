@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projeto simples de demonstração com GitHub Actions CI/CD." />
+  <title>GitHub Actions Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+      GitHub Actions
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">✅ CI/CD Ativo</div>
+      <h1>Integração Contínua<br /><span class="highlight">com GitHub Actions</span></h1>
+      <p class="subtitle">
+        Este projeto demonstra a criação de um workflow automatizado que executa
+        a cada <code>git push</code> na branch <strong>main</strong>.
+      </p>
+      <div class="cta-group">
+        <a href="https://github.com/Beto-Ribeiro/github_actions/actions" class="btn btn-primary" target="_blank">
+          Ver Workflows ↗
+        </a>
+        <a href="https://github.com/Beto-Ribeiro/github_actions" class="btn btn-secondary" target="_blank">
+          Ver Repositório
+        </a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Push → Dispara</h3>
+        <p>O workflow é acionado automaticamente a cada push na branch <code>main</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Ubuntu Runner</h3>
+        <p>O job executa em um container <code>ubuntu-latest</code> fornecido pelo GitHub.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>Hello World!</h3>
+        <p>O step imprime <code>Hello!</code> no console, comprovando que o pipeline funciona.</p>
+      </div>
+    </section>
+
+    <section class="workflow-box">
+      <h2>📄 hello.yml</h2>
+      <pre><code><span class="k">name</span>: Hello World
+
+<span class="k">on</span>:
+  push:
+    branches:
+      - main
+
+<span class="k">jobs</span>:
+  dizer-oi:
+    runs-on: ubuntu-latest
+    steps:
+      - <span class="k">name</span>: Printar hello
+        run: <span class="s">echo "Hello!"</span></code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito para a disciplina de <strong>Integração e Entrega Contínua</strong> · 2026</p>
+  </footer>
+</body>
+</html>
